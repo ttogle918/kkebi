@@ -1,5 +1,6 @@
 """SQLite 기반 사용자 저장소."""
 
+import hashlib
 import sqlite3
 
 import config
@@ -7,6 +8,25 @@ import config
 
 def _connect():
     return sqlite3.connect("users.db")
+
+
+def init_db():
+    """users 테이블을 만들고 데모 계정을 넣는다."""
+    conn = _connect()
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS users "
+        "(id INTEGER PRIMARY KEY, username TEXT, email TEXT, role TEXT, password TEXT)"
+    )
+    if conn.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0:
+        conn.executemany(
+            "INSERT INTO users (username, email, role, password) VALUES (?, ?, ?, ?)",
+            [
+                (name, name + "@example.com", role, hashlib.md5(pw.encode()).hexdigest())
+                for name, role, pw in [("admin", "admin", "adminpw"), ("alice", "user", "alicepw")]
+            ],
+        )
+        conn.commit()
+    conn.close()
 
 
 def find_user_by_name(username):

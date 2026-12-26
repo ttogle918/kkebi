@@ -11,6 +11,7 @@ import auth
 import file_handler
 
 app = Flask(__name__)
+database.init_db()
 
 
 @app.route("/users/<username>")
