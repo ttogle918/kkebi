@@ -64,18 +64,18 @@ flowchart TD
 ### 관련 파일
 | 역할 | 파일 |
 |---|---|
-| 그래프 컴파일 · 싱글턴 캐싱 | [graph_builder.py](../../apps/ai_engine/agent/graph_builder.py) |
-| 조건부 엣지 라우팅 | [security_audit_graph.py](../../apps/ai_engine/agent/security_audit_graph.py) |
-| 상태 정의 (TypedDict) | [agent_state.py](../../apps/ai_engine/agent/agent_state.py) |
-| 파일 수집·필터·우선순위 | [nodes/scan_files_node.py](../../apps/ai_engine/agent/nodes/scan_files_node.py) |
-| SHA-256 캐시 조회 | [nodes/cache_check_node.py](../../apps/ai_engine/agent/nodes/cache_check_node.py) |
-| Claude SAST 분석 노드 | [nodes/sast_node.py](../../apps/ai_engine/agent/nodes/sast_node.py) |
-| Claude SDK 래퍼 (프롬프트 캐싱) | [claude_client.py](../../apps/ai_engine/agent/claude_client.py) |
-| 청킹 (순수 함수) | [nodes/code_chunker.py](../../apps/ai_engine/agent/nodes/code_chunker.py) |
-| CWE/OWASP 매핑 · 호출체인 | [nodes/vuln_classifier.py](../../apps/ai_engine/agent/nodes/vuln_classifier.py) |
-| 응답 JSON 3단계 복구 | [response_parser.py](../../apps/ai_engine/agent/response_parser.py) |
-| 집계 | [nodes/aggregate_node.py](../../apps/ai_engine/agent/nodes/aggregate_node.py) |
-| HTTP 진입점 (BackgroundTask) | [api/routes/analyze.py](../../apps/ai_engine/api/routes/analyze.py) |
+| 그래프 컴파일 · 싱글턴 캐싱 | `graph_builder.py` |
+| 조건부 엣지 라우팅 | `security_audit_graph.py` |
+| 상태 정의 (TypedDict) | `agent_state.py` |
+| 파일 수집·필터·우선순위 | `nodes/scan_files_node.py` |
+| SHA-256 캐시 조회 | `nodes/cache_check_node.py` |
+| Claude SAST 분석 노드 | `nodes/sast_node.py` |
+| Claude SDK 래퍼 (프롬프트 캐싱) | `claude_client.py` |
+| 청킹 (순수 함수) | `nodes/code_chunker.py` |
+| CWE/OWASP 매핑 · 호출체인 | `nodes/vuln_classifier.py` |
+| 응답 JSON 3단계 복구 | `response_parser.py` |
+| 집계 | `nodes/aggregate_node.py` |
+| HTTP 진입점 (BackgroundTask) | `api/routes/analyze.py` |
 
 ### 그래프 정의 (graph_builder.py)
 LangGraph `StateGraph`에 6개 노드를 등록하고, 3개의 조건부 엣지로 루프를 구성한다.
